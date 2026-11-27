@@ -335,7 +335,7 @@ function render() {
   const kluczW = "wybor-" + id + "-" + s.id;
   const wybor = store.get(kluczW) || {};
   h += `<div class="vers">${zestawy.map((x, i) => `<button class="${x === s ? "on" : ""}" data-v="${i}">${etykieta(x, zestawy)}</button>`).join("")}</div>`;
-  if (s.rok && s.rok !== L.rok && !s.data_stala && s.okres !== "triduum") h += `<div class="warn">Zestaw z roku ${esc(s.rok)}. Antyfony są te same, ale propozycje oparte na czytaniach z roku ${esc(s.rok)}.</div>`;
+  if (zestawy.length > 1 && s.rok && s.rok !== L.rok && !s.data_stala && s.okres !== "triduum") h += `<div class="warn">Zestaw z roku ${esc(s.rok)}. Antyfony są te same w każdym roku, ale propozycje oparte na czytaniach z roku ${esc(s.rok)}.</div>`;
   h += czesciHTML(s, wybor) + wyborHTML(`${tytul} (${id})`, wybor);
   app.innerHTML = h;
   podepnij(kluczW, wybor);
