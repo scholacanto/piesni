@@ -18,7 +18,8 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,san
 header{position:sticky;top:0;background:var(--bg);padding:12px 16px 8px;border-bottom:1px solid var(--bd);z-index:2}
 main{padding:12px 16px 80px;max-width:720px;margin:0 auto}
 .bar{display:flex;gap:8px;align-items:center;max-width:720px;margin:0 auto}
-input,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px}
+input,button,select,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px}
+textarea{resize:vertical}
 button{cursor:pointer}
 button.on{border-color:var(--acc);color:var(--acc);background:var(--accbg)}
 #q{flex:1;min-width:0}
@@ -26,7 +27,7 @@ button.on{border-color:var(--acc);color:var(--acc);background:var(--accbg)}
 h1{font-size:20px;font-weight:600;margin:4px 0 0}
 .sub{font-size:13px;color:var(--tx2);margin:2px 0 12px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 14px;margin-bottom:12px}
-.lbl{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--tx2);margin:2px 0 4px}
+.lbl{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--tx2);margin:8px 0 4px}
 .row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--bd);cursor:pointer}
 .row:first-of-type{border-top:none}
 .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--tx3);flex:none;margin-top:3px}
@@ -96,12 +97,14 @@ const DANE = [
 {"id":"wlk-7-wniebowstapienie-B-2015","nazwa":"Uroczystość Wniebowstąpienia Pańskiego","okres":"wielkanoc","tydzien":7,"rok":"B","zrodlo_maila":"2015-05-14","antyfony":{"wejscie":"Ps 27 (26), 7-9","komunia":"J 17, 22"},"do_sprawdzenia":"sigla antyfon z VII Niedzieli Wielkanocnej; Mszał na Wniebowstąpienie ma inne antyfony","piesni":{"W":[{"tytul":"Wielki Psalm Wejścia","zrodlo":"NT1"},{"tytul":"Otoczon gronem świętych Aniołów","zrodlo":"śpiewnik"},{"tytul":"Przez Twoje święte Wniebowstąpienie","zrodlo":"śpiewnik"},{"tytul":"Witaj, witaj, dniu święty (Salve festa dies)"},{"tytul":"Oto jest dzień","zrodlo":"NT2"}],"Pd":[{"tytul":"Idźcie na cały świat","zrodlo":"NT2","powod":"aklamacja"}],"K":[{"tytul":"Chrystus Pan w niebo wstępuje","zrodlo":"NT1","uwaga":"na melodię „Wesoły nam dzień dziś nastał”"},{"kategoria":"wielkanocna"}],"U":[{"tytul":"Wielkie są dzieła","zrodlo":"NT2"},{"tytul":"Alleluja (Pospieszalski)","zrodlo":"NT2"}],"Z":[{"tytul":"Regina caeli","link":"https://youtu.be/yzMa0qzwagA"},{"tytul":"Wesel się, nieba Królowo","zrodlo":"NT1"},{"tytul":"Dziś Chrystus Król","zrodlo":"NT1"},{"tytul":"Niebo wysokie, raduj się","zrodlo":"NT2"},{"kategoria":"wielkanocna"}]}},
 {"id":"wlk-7-wniebowstapienie-C-2016","nazwa":"Uroczystość Wniebowstąpienia Pańskiego","okres":"wielkanoc","tydzien":7,"rok":"C","zrodlo_maila":"2016-05-05","antyfony":{"wejscie":"Ps 27 (26), 7-9","komunia":"J 17, 22"},"do_sprawdzenia":"sigla antyfon z VII Niedzieli Wielkanocnej; Mszał na Wniebowstąpienie ma inne antyfony","piesni":{"W":[{"tytul":"Wielki Psalm Wejścia (Bramy)","zrodlo":"NT1"},{"tytul":"Chrystus Pan w niebo wstępuje","zrodlo":"NT1","uwaga":"na melodię „Wesoły nam dzień dziś nastał”"},{"tytul":"Otoczon gronem świętych Aniołów","zrodlo":"śpiewnik"},{"tytul":"Przez Twoje święte Wniebowstąpienie","zrodlo":"śpiewnik"},{"tytul":"Witaj, witaj, dniu święty (Salve festa dies)"},{"tytul":"Oto jest dzień","zrodlo":"NT2"}],"Pd":[{"tytul":"Idźcie na cały świat","zrodlo":"NT2","powod":"aklamacja"},{"tytul":"Przyjdę do was w moim Duchu","zrodlo":"NT1","powod":"czytanie, Ewangelia"}],"K":[{"tytul":"Chrystus Pan w niebo wstępuje","zrodlo":"NT1"},{"tytul":"Uczta Baranka","zrodlo":"NT2"},{"kategoria":"wielkanocna"}],"U":[{"tytul":"Przyjdźcie, radośnie śpiewajmy hymn","zrodlo":"NT1","powod":"psalm z dnia"},{"tytul":"Wielkie są dzieła","zrodlo":"NT2"},{"tytul":"Będę Cię chwalił, Boże","zrodlo":"NT2"}],"Z":[{"tytul":"Regina caeli","link":"https://youtu.be/yzMa0qzwagA"},{"tytul":"Wesel się, nieba Królowo","zrodlo":"NT1"},{"tytul":"Dziś Chrystus Król","zrodlo":"NT1"},{"tytul":"Niebo wysokie, raduj się","zrodlo":"NT2"},{"kategoria":"wielkanocna"}]}},
 {"id":"zeslanie-ducha-C-2016","nazwa":"Uroczystość Zesłania Ducha Świętego","okres":"wielkanoc","tydzien":8,"rok":"C","zrodlo_maila":"2016-05-12","antyfony":{"wejscie":"Mdr 1, 7 albo por. Rz 5, 5; 8, 11","komunia":"Dz 2, 4. 11"},"uwaga":"w trakcie Mszy można zaśpiewać „Przyjdę do was w Moim Duchu” (NT1)","piesni":{"W":[{"tytul":"Przyjdź, Duchu Święty","zrodlo":"NT2"},{"tytul":"Pamiątkę dnia świątecznego","zrodlo":"NT1","uwaga":"na melodię „Wesoły nam dzień dziś nastał”"},{"tytul":"O Stworzycielu, Duchu, przyjdź","zrodlo":"NT1","uwaga":"najlepiej w całości"},{"tytul":"Królu Niebieski, Pocieszycielu","zrodlo":"NT1"},{"tytul":"Duch Pański napełnił okrąg ziemi"}],"sekwencja":[{"tytul":"Przybądź, Duchu Święty","zrodlo":"NT1"}],"Pd":[{"tytul":"Duch Pański nade mną","zrodlo":"NT1"},{"tytul":"Obdarz nas, Panie, pokojem","zrodlo":"NT1"}],"K":[{"tytul":"Różne są dary łaski","zrodlo":"NT2"},{"tytul":"Panie, nie jestem godzien (Duch i Ogień)","zrodlo":"NT2"},{"tytul":"Niech nas ogarnie","zrodlo":"NT1"}],"U":[{"tytul":"Deo Patri sit gloria","zrodlo":"NT2"},{"tytul":"Gloria tibi Domine","zrodlo":"NT1"},{"tytul":"Tui amoris (Veni Sancte Spiritus)","zrodlo":"NT1"}],"Z":[{"tytul":"Pokój wam","zrodlo":"NT2","powod":"Ewangelia"},{"tytul":"Regina caeli","link":"https://youtu.be/yzMa0qzwagA"},{"tytul":"Wesel się, nieba Królowo","zrodlo":"NT1"},{"tytul":"Idźcie na cały świat","zrodlo":"NT2","uwaga":"ze zwrotką 5"},{"kategoria":"wielkanocna"}]}},
+{"id":"zw-01-chrzest-A-2014","nazwa":"Niedziela Chrztu Pańskiego","okres":"zwykły","tydzien":1,"rok":"A","zrodlo_maila":"2014-01-11","autor":"Weronika Ż.","antyfony":{},"piesni":{"W":[{"tytul":"Anioł pasterzom mówił","uwaga":"kolęda, koniecznie z 6. zwrotką"}],"Pd":[{"tytul":"Przybieżeli do Betlejem","uwaga":"kolęda"},{"tytul":"Wody Jordanu","zrodlo":"NT2","uwaga":"Pałka"}],"K":[{"tytul":"Witaj, Pokarmie","zrodlo":"NT2"}],"U":[{"tytul":"Jezu, śliczny kwiecie","uwaga":"opr. Bębenek"}],"Z":[{"tytul":"Bóg się rodzi","uwaga":"kolęda"}]}},
+{"id":"zw-01-chrzest-C-2016","nazwa":"Niedziela Chrztu Pańskiego","okres":"zwykły","tydzien":1,"rok":"C","zrodlo_maila":"2016-01-07","autor":"Jacek D., Helena M.","uwaga":"dowolne kolędy oraz pieśni nawiązujące do chrztu","antyfony":{},"piesni":{"W":[{"tytul":"W Betlejem mieście","uwaga":"kolęda"},{"kategoria":"kolęda"}],"Pd":[{"tytul":"Wody Jordanu","zrodlo":"NT2"},{"tytul":"Duch Pański nade mną","zrodlo":"NT1"}],"K":[{"kategoria":"kolęda"}],"U":[{"kategoria":"kolęda"}],"Z":[{"tytul":"Bóg się rodzi","uwaga":"kolęda"}]}},
 {"id":"zw-02-A-2014","nazwa":"II Niedziela zwykła","okres":"zwykły","tydzien":2,"rok":"A","zrodlo_maila":"2014-01-18","antyfony":{"wejscie":"Ps 66 (65), 4","komunia":"Ps 23 (22), 5 albo por. 1 J 4, 16"},"piesni":{"W":[{"tytul":"Niechaj Cię, Panie","zrodlo":"NT2","powod":"antyfona","link":"http://www.youtube.com/watch?v=qgrUclqSZmE"}],"Pd":[{"tytul":"Duch Pański nade mną","zrodlo":"NT1","uwaga":"Kusz"}],"K":[{"tytul":"Mądrość stół zastawiła obficie","zrodlo":"NT1","powod":"antyfona","link":"http://www.youtube.com/watch?v=rBN0vtKdaxM"},{"tytul":"Skosztujcie i zobaczcie","zrodlo":"NT1","uwaga":"jeśli harmonizacja Mądrości będzie za trudna"}],"U":[{"tytul":"Gaudete","link":"http://www.youtube.com/watch?v=2KSxg9Ij5r8"},{"tytul":"Bonum est praestolari","zrodlo":"NT2"},{"tytul":"Gloria tibi Domine"},{"tytul":"Wysławiajcie Pana","zrodlo":"Taizé"},{"tytul":"Laudate omnes gentes","zrodlo":"NT1"},{"tytul":"Pan jest mocą","zrodlo":"NT1"}],"Z":[{"tytul":"Dzisiaj w Betlejem","uwaga":"kolęda"}]}},
 {"id":"zw-02-B-2015","nazwa":"II Niedziela zwykła","okres":"zwykły","tydzien":2,"rok":"B","zrodlo_maila":"2015-01-15","antyfony":{"wejscie":"Ps 66 (65), 4","komunia":"Ps 23 (22), 5 albo por. 1 J 4, 16"},"piesni":{"W":[{"tytul":"Niechaj Cię, Panie","zrodlo":"NT2","powod":"antyfona"}],"Pd":[{"tytul":"Idźcie na cały świat","zrodlo":"NT2"},{"kategoria":"kolęda"},{"tytul":"Stwórz, o mój Boże","powod":"drugie czytanie"},{"tytul":"Nic nas nie zdoła odłączyć od Ciebie","powod":"drugie czytanie"}],"K":[{"tytul":"Oto Boży Baranek","zrodlo":"NT2"},{"kategoria":"kolęda"},{"tytul":"Mój wiekuisty Pasterz mię pasie","zrodlo":"NT1","powod":"antyfona"}],"U":[{"tytul":"Głoś imię Pana","zrodlo":"NT1","powod":"Ewangelia"},{"tytul":"Wielki jest Pan","zrodlo":"NT1"}],"Z":[{"kategoria":"kolęda"}]}},
 {"id":"zw-02-C-2016","nazwa":"II Niedziela zwykła","okres":"zwykły","tydzien":2,"rok":"C","zrodlo_maila":"2016-01-14","antyfony":{"wejscie":"Ps 66 (65), 4","komunia":"Ps 23 (22), 5 albo 1 J 4, 16"},"piesni":{"W":[{"tytul":"Niechaj Cię, Panie","zrodlo":"NT2","powod":"antyfona"},{"tytul":"Cała ziemio","zrodlo":"NT2","powod":"antyfona"},{"kategoria":"kolęda"}],"Pd":[{"tytul":"Różne są dary łaski","zrodlo":"NT2","powod":"drugie czytanie"},{"tytul":"Dziś narodził się Zbawiciel","zrodlo":"NT1","powod":"psalm","uwaga":"kolęda"}],"K":[{"kategoria":"kolęda"},{"tytul":"Mądrość stół zastawiła obficie","zrodlo":"NT1"}],"U":[{"kategoria":"kolęda"}],"Z":[{"kategoria":"kolęda"}]}},
 {"id":"zw-03-B-2015","nazwa":"III Niedziela zwykła","okres":"zwykły","tydzien":3,"rok":"B","zrodlo_maila":"2015-01-22","antyfony":{"wejscie":"Ps 96 (95), 1. 6","komunia":"Ps 34 (33), 6 albo J 8, 12"},"piesni":{"W":[{"tytul":"Pan króluje (Ps 96)","zrodlo":"NT1","powod":"antyfona"},{"tytul":"Cała ziemio","zrodlo":"NT2","powod":"antyfona"}],"Pd":[{"tytul":"Idźcie na cały świat","zrodlo":"NT2","powod":"Ewangelia"},{"tytul":"Duch Pański nade mną","zrodlo":"NT1","powod":"psalm, Ewangelia"},{"tytul":"Dobry jest Pan dla ufnych","zrodlo":"śpiewnik","powod":"Ewangelia"},{"kategoria":"kolęda"},{"tytul":"Bliskie jest Królestwo Boże","zrodlo":"śpiewnik"}],"K":[{"tytul":"Skosztujcie i zobaczcie (Ps 34)","zrodlo":"NT1","powod":"antyfona","uwaga":"koniecznie z 3. zwrotką"},{"tytul":"Mądrość stół zastawiła (Ps 34)","zrodlo":"NT1","powod":"antyfona"}],"U":[{"tytul":"Boże mój, Boże, szukam Ciebie","zrodlo":"NT2"}],"Z":[{"kategoria":"kolęda"},{"tytul":"Idźcie na cały świat","zrodlo":"NT2"}]}},
 {"id":"zw-03-B-2018-sulkowska","nazwa":"III Niedziela zwykła","okres":"zwykły","tydzien":3,"rok":"B","zrodlo_maila":"2018-01-21","autor":"Anna S.","antyfony":{"wejscie":"Ps 96 (95), 1. 6","komunia":"Ps 34 (33), 6 albo J 8, 12"},"piesni":{"W":[{"tytul":"Duch Pański nade mną","zrodlo":"NT1"}],"Pd":[{"tytul":"Szczęśliwa kolebko","uwaga":"kolęda"}],"K":[{"tytul":"Zbliżam się w pokorze","zrodlo":"NT2"}],"U":[{"tytul":"U Ciebie, Boże","zrodlo":"NT1"}],"Z":[{"tytul":"Dzisiaj w Betlejem","uwaga":"kolęda"},{"tytul":"Wśród nocnej ciszy","uwaga":"kolęda"}]}},
-{"id":"zw-03-C-2013","nazwa":"III Niedziela zwykła","okres":"zwykły","tydzien":3,"rok":"C","zrodlo_maila":"2013-01-24","antyfony":{"wejscie":"Ps 96 (95), 1. 6","komunia":"Ps 34 (33), 6"},"piesni":{"W":[{"tytul":"Cała ziemio","zrodlo":"NT2","powod":"antyfona"}],"Pd":[{"tytul":"Tryumfy Króla Niebieskiego","uwaga":"kolęda – do 2 lutego"}],"K":[{"tytul":"Skosztujcie i zobaczcie (Ps 34)","zrodlo":"NT1","powod":"antyfona"}],"U":[{"tytul":"Laudate omnes gentes","zrodlo":"NT1"}],"Z":[{"tytul":"Duch Pański nade mną","zrodlo":"NT1","powod":"Ewangelia"}]}},
+{"id":"zw-03-C-2013","nazwa":"III Niedziela zwykła","okres":"zwykły","tydzien":3,"rok":"C","zrodlo_maila":"2013-01-22","antyfony":{"wejscie":"Ps 96 (95), 1. 6","komunia":"Ps 34 (33), 6 albo J 8, 12"},"piesni":{"W":[{"tytul":"Cała ziemio","zrodlo":"NT2","powod":"antyfona"},{"tytul":"Śpiewaj Panu","zrodlo":"Taizé","powod":"antyfona"}],"Pd":[{"tytul":"Tryumfy Króla Niebieskiego","uwaga":"kolęda – do 2 lutego"},{"tytul":"Gaudete, Christus est natus","uwaga":"lub inna radosna kolęda"}],"K":[{"tytul":"Skosztujcie i zobaczcie (Ps 34)","zrodlo":"NT1","powod":"antyfona"}],"U":[{"tytul":"Laudate omnes gentes","zrodlo":"NT1"},{"tytul":"O jak dobry i słodki","zrodlo":"NT2"},{"tytul":"Wysławiajcie Pana","zrodlo":"Taizé"},{"tytul":"Christe lux mundi","zrodlo":"Taizé"}],"Z":[{"tytul":"Duch Pański nade mną","zrodlo":"NT1","powod":"Ewangelia"}]}},
 {"id":"zw-03-C-2016","nazwa":"III Niedziela zwykła","okres":"zwykły","tydzien":3,"rok":"C","zrodlo_maila":"2016-01-21","antyfony":{"wejscie":"Ps 96 (95), 1. 6","komunia":"Ps 34 (33), 6 albo J 8, 12"},"piesni":{"W":[{"tytul":"Pan króluje","zrodlo":"NT1","powod":"antyfona"},{"tytul":"Cała ziemio","zrodlo":"NT2","powod":"antyfona"},{"kategoria":"kolęda"}],"Pd":[{"tytul":"Duch Pański nade mną","zrodlo":"NT1","powod":"Ewangelia"},{"kategoria":"kolęda"},{"tytul":"Boże, obdarz Kościół Twój","zrodlo":"śpiewnik","powod":"drugie czytanie"},{"tytul":"Gdzie miłość wzajemna","zrodlo":"śpiewnik"},{"tytul":"Ojcze, spraw","zrodlo":"NT1","powod":"drugie czytanie"}],"K":[{"tytul":"Skosztujcie i zobaczcie","zrodlo":"NT1","powod":"antyfona"},{"kategoria":"kolęda"},{"tytul":"Mądrość stół zastawiła obficie","zrodlo":"NT1","powod":"antyfona"}],"U":[{"kategoria":"kolęda"},{"tytul":"Twoje słowo jest lampą","zrodlo":"NT1","powod":"psalm"}],"Z":[{"kategoria":"kolęda"}]}},
 {"id":"zw-04-A-2014","nazwa":"IV Niedziela zwykła","okres":"zwykły","tydzien":4,"rok":"A","zrodlo_maila":"2014-01-30","uwaga":"co najmniej jedna kolęda, spokojnie mogą być dwie","antyfony":{"wejscie":"Ps 106 (105), 47","komunia":"Ps 31 (30), 17-18 albo Mt 5, 3. 5"},"piesni":{"W":[{"tytul":"Wielki Psalm Wejścia","zrodlo":"NT1","powod":"tekst niedzielnego psalmu"},{"tytul":"Wielki jest Pan","zrodlo":"NT1"},{"tytul":"Tryumfy Króla Niebieskiego","uwaga":"kolęda"}],"Pd":[{"tytul":"Miłujcie się wzajemnie","zrodlo":"NT2"},{"tytul":"Daj mi, o Panie","zrodlo":"NT2"}],"K":[{"tytul":"Zbliżam się w pokorze","zrodlo":"NT2"}],"U":[{"tytul":"Panie mój, cóż Ci oddać mogę","zrodlo":"NT2","uwaga":"może być unisono albo na przygotowanie darów"},{"kategoria":"Taizé"}],"Z":[{"tytul":"Gdy się Chrystus rodzi","uwaga":"kolęda"}]}},
 {"id":"zw-04-B-2015","nazwa":"IV Niedziela zwykła","okres":"zwykły","tydzien":4,"rok":"B","zrodlo_maila":"2015-01-29","uwaga":"na aklamację: Twoje słowo jest lampą (Sykulski)","antyfony":{"wejscie":"Ps 106 (105), 47","komunia":"Ps 31 (30), 17-18"},"piesni":{"W":[{"tytul":"Chwalcie Pana, wszystkie ludy","powod":"antyfona, kolekta"},{"tytul":"Pan króluje","zrodlo":"NT1"},{"tytul":"Chwała Tobie, Boże","zrodlo":"śpiewnik"}],"Pd":[{"tytul":"Daj mi, o Panie","zrodlo":"NT2"},{"tytul":"Panie, cóż Ci oddać mogę","zrodlo":"NT2"}],"K":[{"tytul":"Chrystus Pan karmi nas","zrodlo":"NT1","powod":"antyfona"}],"U":[{"tytul":"Niech oblicze Twe","zrodlo":"NT1","powod":"antyfona na Komunię"}],"Z":[{"kategoria":"kolęda"}]}},
@@ -111,6 +114,7 @@ const DANE = [
 {"id":"zw-06-A-2014","nazwa":"VI Niedziela zwykła","okres":"zwykły","tydzien":6,"rok":"A","zrodlo_maila":"2014-02-11","antyfony":{"wejscie":"Ps 31 (30), 3-4","komunia":"Ps 78 (77), 29-30 albo J 3, 16"},"piesni":{"W":[{"tytul":"Tylko w Bogu","zrodlo":"NT2","powod":"antyfona"}],"Pd":[{"tytul":"Boże mój, Boże, szukam Ciebie","zrodlo":"NT2","powod":"psalm"},{"tytul":"Czym się Panu odpłacę","zrodlo":"NT2","uwaga":"Bębenek"}],"K":[{"tytul":"Skosztujcie i zobaczcie","zrodlo":"NT1","powod":"pierwsza antyfona"},{"tytul":"Tak Bóg umiłował świat","zrodlo":"NT1","powod":"druga antyfona"}],"U":[{"tytul":"Converte nos","zrodlo":"Taizé","powod":"czytania, Ewangelia"}],"Z":[{"uwaga":"dowolna pieśń"}]}},
 {"id":"zw-06-B-2015","nazwa":"VI Niedziela zwykła","okres":"zwykły","tydzien":6,"rok":"B","zrodlo_maila":"2015-02-13","antyfony":{"wejscie":"Ps 31 (30), 3-4","komunia":"Ps 78 (77), 29-30 albo J 3, 16"},"piesni":{"W":[{"tytul":"Bądźmy pokorni","zrodlo":"NT2","powod":"antyfona, zwr. 2–3"},{"tytul":"Tylko w Bogu","zrodlo":"NT2","powod":"antyfona, psalm"},{"tytul":"U Ciebie, Boże","zrodlo":"NT1","powod":"antyfona"}],"Pd":[{"tytul":"Duch Pański nade mną","zrodlo":"NT1","powod":"aklamacja"},{"tytul":"Miłosierny Pan i łaskawy","zrodlo":"NT1","uwaga":"zwr. 2"},{"tytul":"Czym się Panu odpłacę","zrodlo":"NT2"},{"tytul":"Tak Bóg umiłował świat","zrodlo":"NT1","powod":"antyfona na Komunię"}],"K":[{"tytul":"Bóg tak ukochał świat","zrodlo":"NT1","powod":"antyfona"}],"U":[{"tytul":"Kim jestem, Panie (Psalm 8)","uwaga":"Jutrznia za nienarodzonych","link":"https://www.youtube.com/watch?v=gTEuSu3MnaQ"},{"tytul":"Na wieki będę","zrodlo":"NT2"}],"Z":[{"kategoria":"maryjna"}]}},
 {"id":"zw-07-A-2014","nazwa":"VII Niedziela zwykła","okres":"zwykły","tydzien":7,"rok":"A","zrodlo_maila":"2014-02-20","antyfony":{"wejscie":"Ps 13 (12), 6","komunia":"Ps 9, 2-3 albo J 11, 27"},"piesni":{"W":[{"tytul":"Kto się w opiekę","zrodlo":"NT2","uwaga":"unisono"},{"tytul":"Boże w dobroci, nigdy nie przebrany","zrodlo":"NT1","uwaga":"unisono"},{"tytul":"Będę śpiewał na cześć Pana","zrodlo":"NT1","powod":"antyfona"}],"Pd":[{"tytul":"Miłujcie się wzajemnie","zrodlo":"NT2"}],"K":[{"tytul":"Czego chcesz od nas, Panie","uwaga":"Sykulski"}],"U":[{"tytul":"Tylko w Twoim miłosierdziu","zrodlo":"NT2"},{"tytul":"Bóg jest miłością","zrodlo":"NT2","link":"http://www.youtube.com/watch?v=E92Z3bwBVyI"}],"Z":[{"tytul":"Alleluja, chwalcie Pana","zrodlo":"śpiewnik"}]}},
+{"id":"zw-08-A-2014","nazwa":"VIII Niedziela zwykła","okres":"zwykły","tydzien":8,"rok":"A","zrodlo_maila":"2014-02-28","autor":"Weronika Ż.","antyfony":{"wejscie":"Ps 18 (17), 19-20","komunia":"Ps 13 (12), 6 albo Mt 28, 20"},"piesni":{"W":[{"tytul":"Kto się w opiekę","zrodlo":"NT2"}],"Pd":[{"tytul":"Tylko w Bogu","zrodlo":"NT2","powod":"psalm"}],"K":[{"tytul":"Dzięki Ci, Panie","zrodlo":"NT2","uwaga":"Bębenek"}],"U":[{"tytul":"Będę śpiewał Tobie","powod":"antyfona"}],"Z":[{"tytul":"Będę Cię chwalił, Boże","zrodlo":"NT2"},{"tytul":"Tobie wznawiamy"}]}},
 {"id":"zw-09-B-2018","nazwa":"IX Niedziela zwykła","okres":"zwykły","tydzien":9,"rok":"B","zrodlo_maila":"2018-06-03","antyfony":{"wejscie":"Ps 25 (24), 16. 18","komunia":"Ps 17 (16), 6 albo Mk 11, 23. 24"},"piesni":{"W":[{"tytul":"Kto się w opiekę","zrodlo":"NT2","powod":"antyfona"},{"tytul":"U Ciebie, Boże","zrodlo":"NT1","powod":"antyfona"}],"Pd":[{"tytul":"Tylko w Bogu","zrodlo":"NT2"}],"K":[{"tytul":"Chleb niebiański (Hymn etiopski)","zrodlo":"NT1","uwaga":"zależnie od składu"},{"tytul":"Sławcie, usta, Ciało Pana","zrodlo":"NT2","powod":"antyfona"},{"tytul":"Panie, nie jestem godzien","uwaga":"wersja najprostsza"}],"U":[{"tytul":"Twoje słowo jest lampą","zrodlo":"NT1","powod":"aklamacja"},{"tytul":"Laudate omnes gentes","zrodlo":"NT1","powod":"psalm"},{"tytul":"Laudate Dominum","zrodlo":"NT1","powod":"psalm"}],"Z":[{"tytul":"Wielkie są dzieła","zrodlo":"NT2"},{"kategoria":"maryjna"}]}},
 {"id":"zw-09-B-2018-jablonska","nazwa":"IX Niedziela zwykła","okres":"zwykły","tydzien":9,"rok":"B","zrodlo_maila":"2018-06-03","autor":"Joanna J., Jacek D.","antyfony":{"wejscie":"Ps 25 (24), 16. 18","komunia":"Ps 17 (16), 6 albo Mk 11, 23. 24"},"piesni":{"W":[{"tytul":"Duch Pański nade mną","zrodlo":"NT1"}],"Pd":[{"tytul":"Tylko w Bogu","zrodlo":"NT2"}],"K":[{"tytul":"Chleb niebiański (Hymn etiopski)","zrodlo":"NT1"}],"U":[{"tytul":"Wielkie są dzieła","zrodlo":"NT2"}],"Z":[{"tytul":"Idźcie na cały świat","zrodlo":"NT2"}]}},
 {"id":"zw-09-C-2016","nazwa":"IX Niedziela zwykła","okres":"zwykły","tydzien":9,"rok":"C","zrodlo_maila":"2016-05-28","antyfony":{"wejscie":"Ps 25 (24), 16. 18","komunia":"Ps 17 (16), 6 albo Mk 11, 23. 24"},"piesni":{"W":[{"tytul":"Kto się w opiekę","zrodlo":"NT2","powod":"antyfona"},{"tytul":"U Ciebie, Boże","zrodlo":"NT1","powod":"antyfona"}],"Pd":[{"tytul":"Tak bowiem Bóg umiłował świat","zrodlo":"NT1","uwaga":"Pałka","powod":"aklamacja"},{"tytul":"Tylko w Bogu","zrodlo":"NT2"}],"K":[{"tytul":"O salutaris Hostia","zrodlo":"NT2"},{"tytul":"Kto spożywa moje Ciało","zrodlo":"NT1"}],"U":[{"tytul":"Laudate omnes gentes","zrodlo":"NT1","powod":"psalm, pierwsze czytanie"},{"tytul":"Laudate Dominum","zrodlo":"NT1","powod":"psalm, pierwsze czytanie"}],"Z":[{"kategoria":"maryjna"}]}},
@@ -174,6 +178,7 @@ const DANE = [
 ];
 
 const CZESCI = [["poswiecenie_palm","Poświęcenie palm"],["W","Wejście"],["hymn","Hymn do Ducha Świętego"],["po_slubie","Po przysiędze"],["sekwencja","Sekwencja"],["aklamacja","Aklamacja"],["obmycie","Obmycie nóg"],["adoracja_krzyza","Adoracja Krzyża"],["pokropienie","Pokropienie"],["Pd","Przygotowanie darów"],["K","Komunia"],["U","Uwielbienie"],["procesja","Procesja"],["ciemnica","Adoracja w ciemnicy"],["Z","Zakończenie"],["grob","Adoracja przy Grobie"],["po","Po liturgii"],["ordinarium","Części stałe"]];
+const POLA = [["W","Wejście"],["Pd","Przygotowanie darów"],["K","Komunia"],["U","Uwielbienie"],["Z","Zakończenie"]];
 const ANT = { procesja: "Antyfona na procesję", wejscie: "Antyfona na wejście", komunia: "Antyfona na Komunię" };
 const DAY = 864e5;
 const ROM = ["","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI","XXII","XXIII","XXIV","XXV","XXVI","XXVII","XXVIII","XXIX","XXX","XXXI","XXXII","XXXIII","XXXIV"];
@@ -183,6 +188,14 @@ const iso = t => new Date(t).toISOString().slice(0, 10);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
                 set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+
+const WLASNE_KLUCZ = "wlasne-zestawy";
+const wlasne = () => store.get(WLASNE_KLUCZ) || [];
+function wczytajWlasne() {
+  for (let i = DANE.length - 1; i >= 0; i--) if (DANE[i].wlasny) DANE.splice(i, 1);
+  const ids = new Set(DANE.map(x => x.id));
+  for (const z of wlasne()) if (!ids.has(z.id)) DANE.push(Object.assign({}, z, { wlasny: true }));
+}
 
 function klucz(s) {
   if (s.klucz) return s.klucz;
@@ -243,7 +256,7 @@ function dzienLiturgiczny(t) {
 
 const $ = id => document.getElementById(id);
 const app = $("app");
-let wersja = 0, ostatni = "", tryb = "kal", rodzajSel = null;
+let wersja = 0, ostatni = "", tryb = "kal", rodzajSel = null, formCtx = null;
 
 function dzisiaj() { const n = new Date(); return U(n.getFullYear(), n.getMonth(), n.getDate()); }
 function najblizszaNiedziela(t) { return t + ((7 - dow(t)) % 7) * DAY; }
@@ -263,6 +276,7 @@ function piesnHTML(czesc, x, wybor) {
 
 function czesciHTML(s, wybor) {
   let h = "";
+  if (s.wlasny) h += `<div class="vers"><button id="z-edytuj">Edytuj</button><button id="z-usun">Usuń</button><button id="z-kod">Kopiuj jako kod</button></div><div class="sub">Zestaw zapisany tylko na tym urządzeniu. „Kopiuj jako kod” pozwala dopisać go na stałe do pliku index.html.</div>`;
   if (s.do_sprawdzenia) h += `<div class="warn">Do sprawdzenia: ${esc(s.do_sprawdzenia)}</div>`;
   h += `<div class="sub">Opracowanie: ${esc(s.autor || "Jacek D.")}</div>`;
   const ant = Object.entries(s.antyfony || {}).map(([k, v]) => `${ANT[k] || k}: ${esc(v)}`).join("<br>");
@@ -284,7 +298,7 @@ function wyborHTML(tytul, wybor) {
     <button id="kopiuj">Kopiuj</button> <button id="udostepnij">Udostępnij</button> <button id="wyczysc">Wyczyść</button></div>`;
 }
 
-function podepnij(kluczW, wybor) {
+function podepnij(kluczW, wybor, s) {
   app.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { wersja = +b.dataset.v; render(); });
   app.querySelectorAll(".row[data-c]").forEach(r => r.onclick = ev => {
     if (ev.target.closest("a")) return;
@@ -299,17 +313,87 @@ function podepnij(kluczW, wybor) {
     $("udostepnij").onclick = () => navigator.share ? navigator.share({ text: tekst }) : navigator.clipboard?.writeText(tekst);
     $("wyczysc").onclick = () => { store.set(kluczW, {}); render(); };
   }
+  if (s && $("z-edytuj")) {
+    $("z-edytuj").onclick = () => { formCtx = { klucz: s.klucz, nazwa: s.nazwa, rok: s.rok, okres: s.okres, rodzaj: s.rodzaj, edycja: s.id }; render(); };
+    $("z-usun").onclick = () => {
+      if (!confirm("Usunąć ten zestaw?")) return;
+      store.set(WLASNE_KLUCZ, wlasne().filter(x => x.id !== s.id)); wczytajWlasne(); wersja = 0; render();
+    };
+    $("z-kod").onclick = () => {
+      const o = Object.assign({}, s); delete o.wlasny;
+      navigator.clipboard?.writeText(JSON.stringify(o) + ",").then(() => $("z-kod").textContent = "Skopiowano");
+    };
+  }
 }
 
 function etykieta(x, zestawy) {
-  if (x.data_stala) return esc(x.nazwa);
-  if (!x.rok) return esc(x.nazwa);
+  if (x.data_stala || !x.rok) return esc(x.nazwa);
   const ten = zestawy.filter(z => z.rok === x.rok && !z.data_stala);
   return esc("Rok " + x.rok + (ten.length > 1 ? " – " + (ten.indexOf(x) + 1) : ""));
 }
 
+function doTekstu(lista) {
+  return (lista || []).map(x => {
+    if (x.kategoria) return "dowolna: " + x.kategoria;
+    const p = [x.tytul || x.uwaga || "", x.zrodlo || "", x.powod || ""];
+    while (p.length > 1 && !p[p.length - 1]) p.pop();
+    return p.join(" | ");
+  }).join("\n");
+}
+function zTekstu(t) {
+  return t.split("\n").map(l => l.trim()).filter(Boolean).map(l => {
+    if (/^dowolna:/i.test(l)) return { kategoria: l.replace(/^dowolna:\s*/i, "") };
+    const [tytul, zrodlo, powod] = l.split("|").map(x => x.trim());
+    const o = { tytul };
+    if (zrodlo) o.zrodlo = zrodlo;
+    if (powod) o.powod = powod;
+    return o;
+  });
+}
+
+function renderForm() {
+  const c = formCtx;
+  const s = c.edycja ? DANE.find(x => x.id === c.edycja) : null;
+  const okol = c.okres === "okolicznościowe";
+  let h = `<h1>${s ? "Edytuj zestaw" : "Nowy zestaw"}</h1><div class="sub">${esc(okol ? "Msza okolicznościowa" : c.nazwa)}</div>`;
+  h += `<div class="card"><label class="lbl" for="f-nazwa">Nazwa</label><input id="f-nazwa" style="width:100%" value="${esc(s?.nazwa || c.nazwa || "")}" placeholder="np. Ślub, maj 2027">`;
+  if (okol) h += `<label class="lbl" for="f-rodzaj">Rodzaj uroczystości</label><input id="f-rodzaj" style="width:100%" list="rodzaje" value="${esc(s?.rodzaj || c.rodzaj || "")}" placeholder="np. Ślub, Pogrzeb, Chrzest"><datalist id="rodzaje">${[...new Set(DANE.filter(x => x.rodzaj).map(x => x.rodzaj))].map(r => `<option value="${esc(r)}">`).join("")}</datalist>`;
+  else h += `<label class="lbl" for="f-rok">Rok liturgiczny</label><select id="f-rok">${["A", "B", "C"].map(r => `<option ${(s?.rok || c.rok) === r ? "selected" : ""}>${r}</option>`).join("")}</select>`;
+  h += `<label class="lbl" for="f-autor">Autor opracowania</label><input id="f-autor" style="width:100%" value="${esc(s?.autor || "Jacek D.")}">`;
+  h += `<label class="lbl" for="f-aw">Antyfona na wejście (sigla)</label><input id="f-aw" style="width:100%" value="${esc(s?.antyfony?.wejscie || "")}" placeholder="np. Iz 45, 8">`;
+  h += `<label class="lbl" for="f-ak">Antyfona na Komunię (sigla)</label><input id="f-ak" style="width:100%" value="${esc(s?.antyfony?.komunia || "")}" placeholder="np. Iz 7, 14">`;
+  h += `<label class="lbl" for="f-uwaga">Uwagi</label><input id="f-uwaga" style="width:100%" value="${esc(s?.uwaga || "")}"></div>`;
+  h += `<div class="sub">Każda pieśń w osobnej linii. Po kresce możesz dopisać źródło i powód, np. „Witaj, Pokarmie | NT2 | antyfona”. Wpis „dowolna: kolęda” dodaje dowolną pieśń z kategorii.</div>`;
+  for (const [k, n] of POLA) h += `<div class="card"><label class="lbl" for="f-${k}">${n}</label><textarea id="f-${k}" rows="3" style="width:100%">${esc(doTekstu(s?.piesni?.[k]))}</textarea></div>`;
+  h += `<div id="f-blad" class="warn" style="display:none"></div><div class="vers"><button id="f-zapisz" class="on">Zapisz</button><button id="f-anuluj">Anuluj</button></div>`;
+  app.innerHTML = h;
+  const blad = t => { $("f-blad").textContent = t; $("f-blad").style.display = "block"; };
+  $("f-anuluj").onclick = () => { formCtx = null; render(); };
+  $("f-zapisz").onclick = () => {
+    const piesni = {};
+    for (const [k] of POLA) { const l = zTekstu($("f-" + k).value); if (l.length) piesni[k] = l; }
+    if (!Object.keys(piesni).length) return blad("Wpisz co najmniej jedną pieśń.");
+    const nazwa = $("f-nazwa").value.trim() || c.nazwa;
+    if (!nazwa) return blad("Wpisz nazwę zestawu.");
+    const z = { id: s?.id || "wl-" + Date.now(), klucz: c.klucz, okres: c.okres, nazwa, autor: $("f-autor").value.trim() || "Jacek D.", zrodlo_maila: s?.zrodlo_maila || iso(dzisiaj()), antyfony: {}, piesni };
+    if (okol) {
+      const r = $("f-rodzaj").value.trim();
+      if (!r) return blad("Wpisz rodzaj uroczystości.");
+      z.rodzaj = r; rodzajSel = r;
+    } else z.rok = $("f-rok").value;
+    const aw = $("f-aw").value.trim(), ak = $("f-ak").value.trim(), uw = $("f-uwaga").value.trim();
+    if (aw) z.antyfony.wejscie = aw;
+    if (ak) z.antyfony.komunia = ak;
+    if (uw) z.uwaga = uw;
+    const lista = wlasne().filter(x => x.id !== z.id); lista.push(z);
+    store.set(WLASNE_KLUCZ, lista); wczytajWlasne();
+    formCtx = null; render();
+  };
+}
+
 function render() {
   $("okol").classList.toggle("on", tryb === "okol");
+  if (formCtx) return renderForm();
   const q = $("q").value.trim().toLowerCase();
   if (q) return szukaj(q);
   if (tryb === "okol") return renderOkol();
@@ -322,23 +406,29 @@ function render() {
     if (!stale.length && dow(t) !== 0) { t = najblizszaNiedziela(t); notka = "Wybrany dzień nie jest niedzielą, więc pokazuję najbliższą niedzielę."; }
     L = dzienLiturgiczny(t);
   }
+  const id = iso(t);
+  const kluczDnia = L.k || "d-" + id.slice(5);
   const zestawy = stale.concat(DANE.filter(s => L.k && klucz(s) === L.k)
     .sort((a, b) => (b.rok === L.rok) - (a.rok === L.rok) || (!!a.autor - !!b.autor) || String(b.zrodlo_maila).localeCompare(String(a.zrodlo_maila))));
-  const id = iso(t);
   if (ostatni !== id) { wersja = 0; ostatni = id; }
   const data = new Date(t).toLocaleDateString("pl-PL", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const tytul = stale[0]?.nazwa || L.n;
   let h = `<h1>${esc(tytul)}</h1><div class="sub">${data} · rok liturgiczny ${L.rok}</div>`;
   if (notka) h += `<div class="warn">${notka}</div>`;
-  if (!zestawy.length) { app.innerHTML = h + `<div class="card"><div class="why">Nie ma jeszcze zestawu na ten dzień.</div></div>`; return; }
-  const s = zestawy[Math.min(wersja, zestawy.length - 1)];
-  const kluczW = "wybor-" + id + "-" + s.id;
-  const wybor = store.get(kluczW) || {};
-  h += `<div class="vers">${zestawy.map((x, i) => `<button class="${x === s ? "on" : ""}" data-v="${i}">${etykieta(x, zestawy)}</button>`).join("")}</div>`;
-  if (zestawy.length > 1 && s.rok && s.rok !== L.rok && !s.data_stala && s.okres !== "triduum") h += `<div class="warn">Zestaw z roku ${esc(s.rok)}. Antyfony są te same w każdym roku, ale propozycje oparte na czytaniach z roku ${esc(s.rok)}.</div>`;
-  h += czesciHTML(s, wybor) + wyborHTML(`${tytul} (${id})`, wybor);
-  app.innerHTML = h;
-  podepnij(kluczW, wybor);
+  const dodaj = `<div class="vers" style="margin-top:16px"><button id="dodaj">+ Dodaj zestaw</button></div>`;
+  if (!zestawy.length) {
+    app.innerHTML = h + `<div class="card"><div class="why">Nie ma jeszcze zestawu na ten dzień.</div></div>` + dodaj;
+  } else {
+    const s = zestawy[Math.min(wersja, zestawy.length - 1)];
+    const kluczW = "wybor-" + id + "-" + s.id;
+    const wybor = store.get(kluczW) || {};
+    h += `<div class="vers">${zestawy.map((x, i) => `<button class="${x === s ? "on" : ""}" data-v="${i}">${etykieta(x, zestawy)}</button>`).join("")}</div>`;
+    if (zestawy.length > 1 && s.rok && s.rok !== L.rok && !s.data_stala && s.okres !== "triduum") h += `<div class="warn">Zestaw z roku ${esc(s.rok)}. Antyfony są te same w każdym roku, ale propozycje oparte na czytaniach z roku ${esc(s.rok)}.</div>`;
+    h += czesciHTML(s, wybor) + wyborHTML(`${tytul} (${id})`, wybor) + dodaj;
+    app.innerHTML = h;
+    podepnij(kluczW, wybor, s);
+  }
+  $("dodaj").onclick = () => { formCtx = { klucz: kluczDnia, nazwa: tytul, rok: L.rok, okres: kluczDnia.startsWith("triduum") ? "triduum" : "wlasny" }; render(); };
 }
 
 function renderOkol() {
@@ -354,9 +444,11 @@ function renderOkol() {
   h += `<div class="vers">${rodzaje.map(r => `<button class="${r === rodzajSel ? "on" : ""}" data-r="${esc(r)}">${esc(r)}</button>`).join("")}</div>`;
   h += `<div class="vers">${zestawy.map((x, i) => `<button class="${x === s ? "on" : ""}" data-v="${i}">${esc(x.nazwa)}</button>`).join("")}</div>`;
   h += czesciHTML(s, wybor) + wyborHTML(`${s.rodzaj}: ${s.nazwa}`, wybor);
+  h += `<div class="vers" style="margin-top:16px"><button id="dodaj">+ Dodaj zestaw okolicznościowy</button></div>`;
   app.innerHTML = h;
   app.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { rodzajSel = b.dataset.r; render(); });
-  podepnij(kluczW, wybor);
+  $("dodaj").onclick = () => { formCtx = { klucz: "okol", nazwa: "", okres: "okolicznościowe", rodzaj: rodzajSel }; render(); };
+  podepnij(kluczW, wybor, s);
 }
 
 function szukaj(q) {
@@ -371,18 +463,19 @@ function szukaj(q) {
 }
 
 const krok = d => {
-  tryb = "kal";
+  tryb = "kal"; formCtx = null;
   const t = Date.parse($("dt").value); if (isNaN(t)) return;
   const baza = dow(t) ? najblizszaNiedziela(t) - (d < 0 ? 0 : 7 * DAY) : t;
   $("dt").value = iso(baza + d * 7 * DAY); render();
 };
 $("prev").onclick = () => krok(-1);
 $("next").onclick = () => krok(1);
-$("today").onclick = () => { tryb = "kal"; $("q").value = ""; $("dt").value = iso(najblizszaNiedziela(dzisiaj())); render(); };
-$("okol").onclick = () => { $("q").value = ""; tryb = tryb === "okol" ? "kal" : "okol"; render(); };
-$("dt").oninput = () => { tryb = "kal"; render(); };
-$("q").oninput = render;
+$("today").onclick = () => { tryb = "kal"; formCtx = null; $("q").value = ""; $("dt").value = iso(najblizszaNiedziela(dzisiaj())); render(); };
+$("okol").onclick = () => { formCtx = null; $("q").value = ""; tryb = tryb === "okol" ? "kal" : "okol"; render(); };
+$("dt").oninput = () => { tryb = "kal"; formCtx = null; render(); };
+$("q").oninput = () => { formCtx = null; render(); };
 $("dt").value = iso(najblizszaNiedziela(dzisiaj()));
+wczytajWlasne();
 render();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
