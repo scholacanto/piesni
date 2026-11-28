@@ -278,7 +278,7 @@ function czesciHTML(s, wybor) {
   let h = "";
   if (s.wlasny) h += `<div class="vers"><button id="z-edytuj">Edytuj</button><button id="z-usun">Usuń</button><button id="z-kod">Kopiuj jako kod</button></div><div class="sub">Zestaw zapisany tylko na tym urządzeniu. „Kopiuj jako kod” pozwala dopisać go na stałe do pliku index.html.</div>`;
   if (s.do_sprawdzenia) h += `<div class="warn">Do sprawdzenia: ${esc(s.do_sprawdzenia)}</div>`;
-  h += `<div class="sub">Opracowanie: ${esc(s.autor || "Jacek D.")}</div>`;
+  if (s.autor || !s.wlasny) h += `<div class="sub">Opracowanie: ${esc(s.autor || "Jacek D.")}</div>`;
   const ant = Object.entries(s.antyfony || {}).map(([k, v]) => `${ANT[k] || k}: ${esc(v)}`).join("<br>");
   if (ant) h += `<div class="sub">${ant}</div>`;
   if (s.uwaga) h += `<div class="sub">${esc(s.uwaga)}</div>`;
@@ -356,10 +356,11 @@ function renderForm() {
   const s = c.edycja ? DANE.find(x => x.id === c.edycja) : null;
   const okol = c.okres === "okolicznościowe";
   let h = `<h1>${s ? "Edytuj zestaw" : "Nowy zestaw"}</h1><div class="sub">${esc(okol ? "Msza okolicznościowa" : c.nazwa)}</div>`;
+  h += `<div class="warn">Zestaw zostanie zapisany tylko lokalnie na tym urządzeniu, w pamięci przeglądarki. Nie jest wysyłany na stronę ani widoczny dla innych osób. Wyczyszczenie danych przeglądarki go usunie. Aby udostępnić zestaw scholi, użyj później przycisku „Kopiuj jako kod” i dopisz go do pliku index.html.</div>`;
   h += `<div class="card"><label class="lbl" for="f-nazwa">Nazwa</label><input id="f-nazwa" style="width:100%" value="${esc(s?.nazwa || c.nazwa || "")}" placeholder="np. Ślub, maj 2027">`;
   if (okol) h += `<label class="lbl" for="f-rodzaj">Rodzaj uroczystości</label><input id="f-rodzaj" style="width:100%" list="rodzaje" value="${esc(s?.rodzaj || c.rodzaj || "")}" placeholder="np. Ślub, Pogrzeb, Chrzest"><datalist id="rodzaje">${[...new Set(DANE.filter(x => x.rodzaj).map(x => x.rodzaj))].map(r => `<option value="${esc(r)}">`).join("")}</datalist>`;
   else h += `<label class="lbl" for="f-rok">Rok liturgiczny</label><select id="f-rok">${["A", "B", "C"].map(r => `<option ${(s?.rok || c.rok) === r ? "selected" : ""}>${r}</option>`).join("")}</select>`;
-  h += `<label class="lbl" for="f-autor">Autor opracowania</label><input id="f-autor" style="width:100%" value="${esc(s?.autor || "Jacek D.")}">`;
+  h += `<label class="lbl" for="f-autor">Autor opracowania</label><input id="f-autor" style="width:100%" value="${esc(s?.autor || "")}" placeholder="np. Jan K.">`;
   h += `<label class="lbl" for="f-aw">Antyfona na wejście (sigla)</label><input id="f-aw" style="width:100%" value="${esc(s?.antyfony?.wejscie || "")}" placeholder="np. Iz 45, 8">`;
   h += `<label class="lbl" for="f-ak">Antyfona na Komunię (sigla)</label><input id="f-ak" style="width:100%" value="${esc(s?.antyfony?.komunia || "")}" placeholder="np. Iz 7, 14">`;
   h += `<label class="lbl" for="f-uwaga">Uwagi</label><input id="f-uwaga" style="width:100%" value="${esc(s?.uwaga || "")}"></div>`;
@@ -375,7 +376,9 @@ function renderForm() {
     if (!Object.keys(piesni).length) return blad("Wpisz co najmniej jedną pieśń.");
     const nazwa = $("f-nazwa").value.trim() || c.nazwa;
     if (!nazwa) return blad("Wpisz nazwę zestawu.");
-    const z = { id: s?.id || "wl-" + Date.now(), klucz: c.klucz, okres: c.okres, nazwa, autor: $("f-autor").value.trim() || "Jacek D.", zrodlo_maila: s?.zrodlo_maila || iso(dzisiaj()), antyfony: {}, piesni };
+    const z = { id: s?.id || "wl-" + Date.now(), klucz: c.klucz, okres: c.okres, nazwa, zrodlo_maila: s?.zrodlo_maila || iso(dzisiaj()), antyfony: {}, piesni };
+    const au = $("f-autor").value.trim();
+    if (au) z.autor = au;
     if (okol) {
       const r = $("f-rodzaj").value.trim();
       if (!r) return blad("Wpisz rodzaj uroczystości.");
